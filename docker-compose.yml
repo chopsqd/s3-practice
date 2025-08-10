@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    ports:
+      - "9000:9000"     # Пробрасываем порт API S3
+      - "9001:9001"     # Пробрасываем порт веб-интерфейса
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}           # Логин от MinIO (из .env)
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}   # Пароль от MinIO (из .env)
+    volumes:
+      - ./minio-data:/data                          # Сохраняем данные локально: хост <- контейнер
+    command: server /data --console-address ":9001" # Запускаем MinIO с данными в /data и веб-консолью
